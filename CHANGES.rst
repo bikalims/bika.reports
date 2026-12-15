@@ -2,6 +2,13 @@ Changelog
 =========
 
 
+1.0.2 (2026-12-15)
+------------------
+
+- Repair report workflow permissions and rebuild both analysis indexes
+  in a single upgrade from legacy numeric and dotted profile versions.
+  The GenericSetup profile advances to 1002.
+
 1.0.1 (2026-12-15)
 ------------------
 
