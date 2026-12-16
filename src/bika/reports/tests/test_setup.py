@@ -26,6 +26,18 @@ class TestSetup(unittest.TestCase):
         else:
             self.installer = api.portal.get_tool('portal_quickinstaller')
 
+    def test_reinstall_keeps_reports(self):
+        from plone.app.testing import applyProfile
+        setRoles(self.portal, TEST_USER_ID, ["Manager"])
+        folder = self.portal.reports
+        self.assertEqual(folder.portal_type, "ReportFolder")
+        folder.setTitle("Local Reports")
+        folder.invokeFactory("Report", "saved-report", title="Saved")
+        uid = folder["saved-report"].UID()
+        applyProfile(self.portal, "bika.reports:default")
+        self.assertEqual(self.portal.reports.Title(), "Local Reports")
+        self.assertEqual(self.portal.reports["saved-report"].UID(), uid)
+
     def test_product_installed(self):
         """Test if bika.reports is installed."""
         self.assertTrue(self.installer.isProductInstalled(

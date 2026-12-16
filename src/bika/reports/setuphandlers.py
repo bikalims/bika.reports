@@ -49,7 +49,7 @@ def post_install(context):
     _run_import_step(portal, "workflow", "profile-bika.reports:default")
     setup_core_catalogs(portal)
     setup_catalog_mappings(portal)
-    # add_reports_folder(portal)
+    add_reports_folder(portal)
     update_analysis_catalog(context, portal)
 
 
@@ -146,7 +146,7 @@ def setup_catalog_mappings(portal, catalog_mappings=None):
 
 
 def add_reports_folder(portal):
-    """Adds the initial Patient folder"""
+    """Create the Reports folder only when missing."""
     if portal.get("reports") is None:
         logger.info("Adding Reports Folder")
         portal.invokeFactory("ReportFolder", "reports", title="Reports")
